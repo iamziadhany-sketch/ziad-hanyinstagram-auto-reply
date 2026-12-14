@@ -1,0 +1,13 @@
+{
+  "name": "instagram-auto-reply",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free ManyChat-style keyword auto-replies for one Instagram account, on Vercel.",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1"
+  }
+}
