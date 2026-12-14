@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/privacy", "destination": "/api/privacy" }
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "rules.json"
+    }
+  }
+}
