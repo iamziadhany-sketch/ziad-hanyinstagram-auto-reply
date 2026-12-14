@@ -1,5 +1,7 @@
 # ZAZA Auto Reply
 
+<!-- settings updated -->
+
 Free ManyChat-style auto-replies for several Instagram accounts (yours and your
 clients'). When someone comments or DMs a keyword, the account sends them a DM
 with a link.
