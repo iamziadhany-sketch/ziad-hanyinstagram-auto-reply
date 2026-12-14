@@ -1,7 +1,5 @@
 # ZAZA Auto Reply
 
-<!-- settings updated -->
-
 Free ManyChat-style auto-replies for several Instagram accounts (yours and your
 clients'). When someone comments or DMs a keyword, the account sends them a DM
 with a link.
@@ -16,15 +14,18 @@ with a link.
 3. They appear in your list in **TEST** mode (nothing is sent).
 4. Open them, add their keywords and messages, test with a comment, then switch to **LIVE**.
 
-While the Meta app hasn't passed App Review, only Instagram accounts added as
-**Instagram testers** on the app (Meta dashboard → App roles) can connect.
+The app uses Meta's **Unified login**: clients pick their Instagram account in
+Meta's business login, and the connection never expires. Until the app passes
+App Review (with a verified business), only accounts in your own business
+portfolio or people with a role on the app can connect.
 
 ## Settings in Vercel (Settings → Environment Variables)
 
 | Name | What it is |
 |---|---|
-| `IG_APP_ID` | Instagram app ID (Meta dashboard → Instagram → API setup with Instagram login) |
-| `IG_APP_SECRET` | Instagram app secret (same page) |
+| `IG_APP_ID` | App ID (Meta dashboard → App settings → Basic) |
+| `IG_APP_SECRET` | App secret (same page) |
+| `IG_CONFIG_ID` | Configuration ID (Facebook Login for Business → Configurations) |
 | `WEBHOOK_VERIFY_TOKEN` | any made-up password, also typed into Meta's webhook settings |
 | `CRON_SECRET` | another made-up password, used in the cron-job.org address |
 | `ADMIN_PASSWORD` | your admin panel password |
@@ -37,7 +38,7 @@ After changing any setting: Deployments → ⋯ → Redeploy.
 The admin panel shows these with your real address:
 
 - Webhook callback: `/api/webhook` (fields: comments, messages)
-- OAuth redirect URI: `/api/callback`
+- Valid OAuth redirect URI (Facebook Login for Business → Settings): `/api/callback`
 - Deauthorize callback: `/api/deauth`
 - Data deletion request: `/api/delete-data`
 - Privacy policy: `/privacy`
