@@ -54,7 +54,7 @@ async function clientStatus(c) {
     gate(c.id, 'send'),
     getTokenRecord(c.id),
   ]);
-  return { queue, last: safeJson(last?.[0]), g, connected: !!tok?.token, expiresAt: tok?.expiresAt };
+  return { queue, last: safeJson(last?.[0]), g, connected: !!tok?.token, expiresAt: tok?.expiresAt, neverExpires: !!tok?.neverExpires };
 }
 
 async function homePage(request, { flash, error, newInvite }) {
@@ -67,7 +67,7 @@ async function homePage(request, { flash, error, newInvite }) {
 
   const warnings = [];
   if (!lastPoll || Date.now() - Number(lastPoll) > 3 * 60000) warnings.push('The backup check has not run in the last 3 minutes. Check the cron-job.org job.');
-  for (const name of ['IG_APP_ID', 'IG_APP_SECRET', 'WEBHOOK_VERIFY_TOKEN', 'CRON_SECRET']) {
+  for (const name of ['IG_APP_ID', 'IG_APP_SECRET', 'IG_CONFIG_ID', 'WEBHOOK_VERIFY_TOKEN', 'CRON_SECRET']) {
     if (!process.env[name]) warnings.push(`<code>${name}</code> is not set in Vercel.`);
   }
 
@@ -195,7 +195,7 @@ async function clientPage(request, c, { flash, error, draftRules }) {
       <div class="card"><b>Mode</b>${c.active === false ? 'OFF' : c.dryRun !== false ? '<span class="warn">TEST (nothing is sent)</span>' : '<span class="ok">LIVE</span>'}</div>
       <div class="card"><b>API budget used (last hour)</b><span class="${s.g.usage >= 90 ? 'bad' : s.g.usage >= 70 ? 'warn' : 'ok'}">${s.g.usage}%</span> <span class="muted">${s.g.calls}/${HOURLY_CALL_BUDGET}</span></div>
       <div class="card"><b>Waiting in queue</b>${s.queue}</div>
-      <div class="card"><b>Connection expires</b>${when(s.expiresAt)} <span class="muted">(renews weekly)</span></div>
+      <div class="card"><b>Connection expires</b>${s.neverExpires ? 'Never' : when(s.expiresAt)}</div>
     </div>
 
     <h2>Settings</h2>
