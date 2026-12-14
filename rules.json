@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "name": "Free guide",
+      "keywords": ["GUIDE", "دليل"],
+      "match": "contains",
+      "comments": true,
+      "dms": true,
+      "posts": [],
+      "message": "Hey {username}! Here's the free guide you asked for 👇",
+      "button_title": "Get the guide",
+      "button_url": "https://example.com/guide",
+      "follow_up": "Give us a follow whilst you're at it 😉",
+      "success_replies": [
+        "Sent 📩",
+        "Check your DMs 📩",
+        "Just sent it, @{username} 🙌"
+      ],
+      "fallback_replies": [
+        "@{username} I couldn't DM you, send me \"{keyword}\" in a DM and I'll send it over 📩"
+      ]
+    }
+  ]
+}
