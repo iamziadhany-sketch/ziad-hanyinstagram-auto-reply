@@ -1,11 +1,10 @@
 {
   "rewrites": [
-    { "source": "/privacy", "destination": "/api/privacy" }
+    { "source": "/privacy", "destination": "/api/privacy" },
+    { "source": "/admin", "destination": "/api/admin" },
+    { "source": "/connect", "destination": "/api/connect" }
   ],
   "functions": {
-    "api/*.js": {
-      "maxDuration": 60,
-      "includeFiles": "rules.json"
-    }
+    "api/*.js": { "maxDuration": 60 }
   }
 }
