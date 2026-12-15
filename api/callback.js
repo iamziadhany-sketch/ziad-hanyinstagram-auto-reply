@@ -36,8 +36,8 @@ export async function GET(request) {
   try {
     // 1) code -> access token
     const tokenUrl = new URL(`${G}/oauth/access_token`);
-    tokenUrl.searchParams.set('client_id', process.env.IG_APP_ID || '');
-    tokenUrl.searchParams.set('client_secret', process.env.IG_APP_SECRET || '');
+    tokenUrl.searchParams.set('client_id', (process.env.IG_APP_ID || '').trim());
+    tokenUrl.searchParams.set('client_secret', (process.env.IG_APP_SECRET || '').trim());
     tokenUrl.searchParams.set('redirect_uri', `${baseUrl(request)}/api/callback`);
     tokenUrl.searchParams.set('code', code);
     const tok = await getJson(await fetch(tokenUrl, { signal: AbortSignal.timeout(15000) }));
