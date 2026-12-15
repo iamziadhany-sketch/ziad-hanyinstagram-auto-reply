@@ -8,15 +8,16 @@ import { getClient } from '../lib/clients.js';
 // Meta's one-time check when the callback URL is saved in the dashboard.
 export async function GET(request) {
   const q = new URL(request.url).searchParams;
-  const expected = process.env.WEBHOOK_VERIFY_TOKEN;
-  if (q.get('hub.mode') === 'subscribe' && expected && sameSecret(q.get('hub.verify_token'), expected)) {
+  const expected = (process.env.WEBHOOK_VERIFY_TOKEN || '').trim();
+  const given = (q.get('hub.verify_token') || '').trim();
+  if (q.get('hub.mode') === 'subscribe' && expected && sameSecret(given, expected)) {
     return new Response(q.get('hub.challenge') || '', { status: 200, headers: { 'content-type': 'text/plain' } });
   }
   return new Response('Forbidden', { status: 403 });
 }
 
 function signatureIsValid(raw, header) {
-  const secret = process.env.IG_APP_SECRET;
+  const secret = (process.env.IG_APP_SECRET || '').trim();
   if (!secret || !header || !header.startsWith('sha256=')) return false;
   const expected = 'sha256=' + createHmac('sha256', secret).update(raw, 'utf8').digest('hex');
   return sameSecret(header, expected);
